@@ -2,4 +2,10 @@
 <resources>
 
     <style name="Theme.RetailBankingApp" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.RetailBankingApp.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/teal_700</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/bank_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.RetailBankingApp</item>
+    </style>
 </resources>
