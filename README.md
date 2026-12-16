@@ -1,0 +1,2 @@
+# RetailBankingApp
+A simplified Retail Banking Android application demonstrating a Splash Screen, Login, Home Screen with Account Summary, Bottom Navigation, public REST API integration and unit tests. This is not a production banking application. We are primarily interested in architectural thinking, clean code, technology selection, scalability and testability.
