@@ -1,4 +1,4 @@
-package com.rk.retailbankingapp.ui.theme
+package com.rk.retailbankingapp.core.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
