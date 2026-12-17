@@ -26,14 +26,17 @@ fun ErrorView(message: String) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Text(message, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        Text(
+            message, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onBackground
+        )
     }
 }
 
 @PreviewLightDark
 @Composable
-fun ErrorViewPreview(){
-    RetailBankingAppTheme{
+fun ErrorViewPreview() {
+    RetailBankingAppTheme {
         ErrorView("Please try again")
     }
 }

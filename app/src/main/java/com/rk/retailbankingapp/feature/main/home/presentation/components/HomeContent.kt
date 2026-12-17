@@ -10,7 +10,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.rk.retailbankingapp.core.ui.theme.RetailBankingAppTheme
+import com.rk.retailbankingapp.feature.main.home.domain.model.Account
+import com.rk.retailbankingapp.feature.main.home.domain.model.AccountType
+import com.rk.retailbankingapp.feature.main.home.domain.model.Customer
 import com.rk.retailbankingapp.feature.main.home.presentation.HomeUiState
 
 @Composable
@@ -23,14 +28,53 @@ fun HomeContent(state: HomeUiState.Content) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Text("Welcome back,", style = MaterialTheme.typography.titleMedium)
-            Text(state.customer.name, style = MaterialTheme.typography.headlineMedium)
-            Text("@${state.customer.username}", style = MaterialTheme.typography.labelMedium)
-            Text(state.customer.email)
+            Text(
+                "Welcome back,", style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            Text(
+                state.customer.name, style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            Text(
+                "@${state.customer.username}", style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            Text(
+                state.customer.email,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
         }
 
         items(state.accounts, key = { it.type }) {
             AccountCard(it)
         }
+    }
+}
+
+// Preview data
+
+private val previewCustomer = Customer(
+    id = 1,
+    name = "Leanne Graham",
+    username = "Bret",
+    email = "Sincere@april.biz",
+    address = null // HomeContent doesn't show the address
+)
+
+private val previewAccounts = listOf(
+    Account(AccountType.CURRENT, "**** 1234", 525_000),
+    Account(AccountType.SAVINGS, "**** 5678", 1_275_000),
+    Account(AccountType.CREDIT_CARD, "**** 9012", 120_000)
+)
+
+private val previewState = HomeUiState.Content(previewCustomer, previewAccounts)
+
+@PreviewLightDark()
+@Composable
+fun HomeScreenPreview() {
+    RetailBankingAppTheme {
+        HomeContent(previewState)
     }
 }

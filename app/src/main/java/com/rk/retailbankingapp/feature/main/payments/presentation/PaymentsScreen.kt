@@ -16,7 +16,8 @@ fun PaymentsScreen() {
     ) {
         Text(
             "Payments coming soon",
-            style = MaterialTheme.typography.titleLarge
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground
         )
     }
 }
