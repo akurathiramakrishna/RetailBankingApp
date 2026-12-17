@@ -2,6 +2,9 @@ package com.rk.retailbankingapp.feature.auth.login.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.rk.retailbankingapp.feature.auth.login.domain.model.AuthResult
+import com.rk.retailbankingapp.feature.auth.login.domain.model.LoginCredentials
+import com.rk.retailbankingapp.feature.auth.login.domain.usecase.LoginUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,7 +15,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class LoginViewModel @Inject constructor() : ViewModel() {
+class LoginViewModel @Inject constructor(
+    private val loginUseCase: LoginUseCase
+) : ViewModel() {
 
     private val _state = MutableStateFlow(LoginState())
     val state = _state.asStateFlow()
@@ -59,14 +64,19 @@ class LoginViewModel @Inject constructor() : ViewModel() {
             }
 
             try {
-                val isValid = currentState.userName == "testuser" &&
-                        currentState.password == "Password123"
+                val credentials = LoginCredentials(
+                    username = currentState.userName.trim(),
+                    password = currentState.password
+                )
+                when (loginUseCase(credentials)) {
+                    AuthResult.InvalidCredentials -> {
+                        _state.update {
+                            it.copy(formError = "Invalid username or password")
+                        }
+                    }
 
-                if (isValid) {
-                    _events.send(LoginEvent.NavigateHome)
-                } else {
-                    _state.update {
-                        it.copy(formError = "Invalid username or password")
+                    AuthResult.Success -> {
+                        _events.send(LoginEvent.NavigateHome)
                     }
                 }
             } finally {

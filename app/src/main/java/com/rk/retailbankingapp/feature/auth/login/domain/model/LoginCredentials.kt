@@ -1,0 +1,6 @@
+package com.rk.retailbankingapp.feature.auth.login.domain.model
+
+data class LoginCredentials(
+    val username: String,
+    val password: String,
+)
