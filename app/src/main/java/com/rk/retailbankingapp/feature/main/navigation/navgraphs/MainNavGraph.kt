@@ -4,6 +4,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.rk.retailbankingapp.feature.main.cards.presentation.CardsScreen
+import com.rk.retailbankingapp.feature.main.home.presentation.HomeRoute
 import com.rk.retailbankingapp.feature.main.home.presentation.HomeScreen
 import com.rk.retailbankingapp.feature.main.navigation.navroutes.MainNavRoute
 import com.rk.retailbankingapp.feature.main.payments.presentation.PaymentsScreen
@@ -14,7 +15,7 @@ fun NavGraphBuilder.mainNavGraph() {
         startDestination = MainNavRoute.Home
     ) {
         composable<MainNavRoute.Home>() {
-            HomeScreen()
+            HomeRoute()
         }
 
         composable<MainNavRoute.Payments>() {

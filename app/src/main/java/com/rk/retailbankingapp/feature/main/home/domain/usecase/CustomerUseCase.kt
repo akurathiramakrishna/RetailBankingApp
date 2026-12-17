@@ -8,6 +8,6 @@ import javax.inject.Inject
 class CustomerUseCase @Inject constructor(
     private val customerRepository: CustomerRepository
 ) {
-    suspend operator fun invoke(): Outcome<List<Customer>> =
-        customerRepository.getCustomers()
+    suspend operator fun invoke(): Outcome<Customer> =
+        customerRepository.getCustomer()
 }

@@ -13,17 +13,14 @@ import javax.inject.Inject
 class CustomerRepositoryImpl @Inject constructor(
     private val remoteDatasource: RemoteDatasource
 ) : CustomerRepository {
-    override suspend fun getCustomers(): Outcome<List<Customer>> =
+    override suspend fun getCustomer(): Outcome<Customer> =
         try {
             val response = remoteDatasource.getCustomers()
-            val customers = response.mapNotNull { customerDto ->
-                customerDto.toDomain()
-            }
-
-            if (customers.isEmpty()) {
-                Outcome.Failure(AppError.InvalidData)
+            val customer = response.firstOrNull()?.toDomain()
+            if (customer != null) {
+                Outcome.Success(customer)
             } else {
-                Outcome.Success(customers)
+                Outcome.Failure(AppError.InvalidData)
             }
         } catch (e: CancellationException) {
             throw e
