@@ -2,6 +2,7 @@ package com.rk.retailbankingapp.feature.main.payments.presentation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,6 +14,9 @@ fun PaymentsScreen() {
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        Text("Payments Screen")
+        Text(
+            "Payments coming soon",
+            style = MaterialTheme.typography.titleLarge
+        )
     }
 }

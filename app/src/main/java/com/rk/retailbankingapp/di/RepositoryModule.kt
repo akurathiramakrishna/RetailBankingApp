@@ -1,4 +1,4 @@
-package com.rk.retailbankingapp.feature.auth.login.di
+package com.rk.retailbankingapp.di
 
 import com.rk.retailbankingapp.feature.auth.login.data.repository.AuthRepositoryImpl
 import com.rk.retailbankingapp.feature.auth.login.domain.repository.AuthRepository
@@ -10,7 +10,7 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-abstract class AuthModule {
+abstract class RepositoryModule {
 
     @Binds
     @Singleton
