@@ -41,12 +41,14 @@ fun AccountCard(account: Account) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.inverseOnSurface,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
                 text = account.maskedNumber,
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
+                color = MaterialTheme.colorScheme.inverseOnSurface,
+                fontWeight = FontWeight.Bold
             )
 
             HorizontalDivider()
@@ -54,11 +56,13 @@ fun AccountCard(account: Account) {
             Text(
                 text = "Available Balance",
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.inverseOnSurface
+                color = MaterialTheme.colorScheme.inverseOnSurface,
+                fontWeight = FontWeight.SemiBold
             )
             Text(
                 text = account.balance.formatGbp(),
                 style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.inverseOnSurface,
                 fontWeight = FontWeight.Bold
             )
         }

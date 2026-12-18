@@ -27,7 +27,8 @@ fun ErrorView(message: String) {
     ) {
 
         Text(
-            message, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+            message, style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onBackground
         )
     }
