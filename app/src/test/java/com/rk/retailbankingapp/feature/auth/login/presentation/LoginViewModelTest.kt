@@ -1,11 +1,14 @@
 package com.rk.retailbankingapp.feature.auth.login.presentation
 
 import app.cash.turbine.test
+import com.rk.retailbankingapp.core.session.SessionManager
 import com.rk.retailbankingapp.feature.auth.login.domain.model.AuthResult
 import com.rk.retailbankingapp.feature.auth.login.domain.model.LoginCredentials
 import com.rk.retailbankingapp.feature.auth.login.domain.usecase.LoginUseCase
+import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.just
 import io.mockk.mockk
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertFalse
@@ -23,6 +26,7 @@ import org.junit.Test
 class LoginViewModelTest {
 
     private val loginUseCase = mockk<LoginUseCase>()
+    private val sessionManager = mockk<SessionManager>()
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var sut: LoginViewModel
 
@@ -38,7 +42,7 @@ class LoginViewModelTest {
 
     @Test
     fun `login with empty fields shows validation errors`() = runTest(testDispatcher) {
-        sut = LoginViewModel(loginUseCase)
+        sut = LoginViewModel(loginUseCase, sessionManager)
 
         sut.onAction(LoginAction.LoginClicked)
 
@@ -55,9 +59,10 @@ class LoginViewModelTest {
             password = "Password123"
         )
 
-        sut = LoginViewModel(loginUseCase)
+        sut = LoginViewModel(loginUseCase, sessionManager)
 
         coEvery { loginUseCase.invoke(credentials) } returns AuthResult.Success
+        coEvery { sessionManager.createSession("testuser") } just Runs
 
         sut.events.test {
             sut.onAction(LoginAction.UserNameChanged("testuser"))
@@ -79,9 +84,10 @@ class LoginViewModelTest {
             password = "Password"
         )
 
-        sut = LoginViewModel(loginUseCase)
+        sut = LoginViewModel(loginUseCase, sessionManager)
 
         coEvery { loginUseCase.invoke(credentials) } returns AuthResult.InvalidCredentials
+        coEvery { sessionManager.createSession("test") } just Runs
 
         sut.onAction(LoginAction.UserNameChanged("test"))
         sut.onAction(LoginAction.PasswordChanged("Password"))
