@@ -1,5 +1,6 @@
 package com.rk.retailbankingapp.feature.auth.login.presentation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +36,7 @@ fun LoginScreen(state: LoginState, onAction: (LoginAction) -> Unit) {
     var showPassword by remember { mutableStateOf(false) }
     Surface(
         modifier = Modifier.fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -89,7 +91,9 @@ fun LoginScreen(state: LoginState, onAction: (LoginAction) -> Unit) {
 
             Button(
                 onClick = { onAction(LoginAction.LoginClicked) },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.primary)
             ) {
                 Text("Login")
             }

@@ -8,9 +8,12 @@ import com.rk.retailbankingapp.feature.main.home.presentation.HomeRoute
 import com.rk.retailbankingapp.feature.main.home.presentation.HomeScreen
 import com.rk.retailbankingapp.feature.main.navigation.navroutes.MainNavRoute
 import com.rk.retailbankingapp.feature.main.payments.presentation.PaymentsScreen
+import com.rk.retailbankingapp.feature.main.profile.presentation.ProfileRoute
 import com.rk.retailbankingapp.feature.main.profile.presentation.ProfileScreen
 
-fun NavGraphBuilder.mainNavGraph() {
+fun NavGraphBuilder.mainNavGraph(
+    onLogout:()-> Unit
+) {
     navigation<MainNavRoute.MainGraph>(
         startDestination = MainNavRoute.Home
     ) {
@@ -27,7 +30,7 @@ fun NavGraphBuilder.mainNavGraph() {
         }
 
         composable<MainNavRoute.Profile>() {
-            ProfileScreen()
+            ProfileRoute(onLogout = onLogout)
         }
     }
 }

@@ -3,7 +3,11 @@ package com.rk.retailbankingapp.feature.main.home.presentation.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -33,21 +37,28 @@ fun HomeContent(state: HomeUiState.Content) {
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
-                state.customer.name, style = MaterialTheme.typography.headlineMedium,
+                state.customer.name, style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onBackground
             )
-            Text(
-                "@${state.customer.username}", style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Text(
-                state.customer.email,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onBackground
-            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    "@${state.customer.username}", style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Text(
+                    state.customer.email,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+            }
         }
 
         items(state.accounts, key = { it.accountType }) {
+            Spacer(modifier = Modifier.height(24.dp))
             AccountCard(it)
         }
     }

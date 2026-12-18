@@ -2,6 +2,7 @@ package com.rk.retailbankingapp.feature.auth.login.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.rk.retailbankingapp.core.session.SessionManager
 import com.rk.retailbankingapp.feature.auth.login.domain.model.AuthResult
 import com.rk.retailbankingapp.feature.auth.login.domain.model.LoginCredentials
 import com.rk.retailbankingapp.feature.auth.login.domain.usecase.LoginUseCase
@@ -16,7 +17,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val loginUseCase: LoginUseCase
+    private val loginUseCase: LoginUseCase,
+    private val sessionManager: SessionManager
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(LoginState())
@@ -76,6 +78,7 @@ class LoginViewModel @Inject constructor(
                     }
 
                     AuthResult.Success -> {
+                        sessionManager.createSession(username = currentState.userName)
                         _events.send(LoginEvent.NavigateHome)
                     }
                 }

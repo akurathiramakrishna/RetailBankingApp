@@ -10,7 +10,9 @@ import com.rk.retailbankingapp.feature.main.navigation.navgraphs.mainNavGraph
 import com.rk.retailbankingapp.feature.main.navigation.navroutes.MainNavRoute
 
 @Composable
-fun MainScreen() {
+fun MainScreen(
+    onLogout: () -> Unit
+) {
 
     val navController = rememberNavController()
 
@@ -25,7 +27,7 @@ fun MainScreen() {
             startDestination = MainNavRoute.MainGraph,
             modifier = Modifier.padding(paddingValues)
         ) {
-            mainNavGraph()
+            mainNavGraph(onLogout = onLogout)
         }
     }
 

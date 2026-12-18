@@ -6,20 +6,34 @@ import com.rk.retailbankingapp.feature.main.home.data.datasource.RemoteDatasourc
 import com.rk.retailbankingapp.feature.main.home.data.mapper.toAppError
 import com.rk.retailbankingapp.feature.main.home.data.mapper.toDomain
 import com.rk.retailbankingapp.feature.main.home.domain.model.Account
-import com.rk.retailbankingapp.feature.main.home.domain.model.AccountType
 import com.rk.retailbankingapp.feature.main.home.domain.model.Customer
 import com.rk.retailbankingapp.feature.main.home.domain.repository.CustomerRepository
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 
 class CustomerRepositoryImpl @Inject constructor(
     private val remoteDatasource: RemoteDatasource
 ) : CustomerRepository {
+
+    private val _customer =
+        MutableStateFlow<Customer?>(null)
+
+    override val customer: StateFlow<Customer?> =
+        _customer.asStateFlow()
+
+    override fun clearCustomer() {
+        _customer.value = null
+    }
+
     override suspend fun getCustomer(): Outcome<Customer> =
         try {
             val response = remoteDatasource.getCustomers()
             val customer = response.firstOrNull()?.toDomain()
             if (customer != null) {
+                _customer.value = customer
                 Outcome.Success(customer)
             } else {
                 Outcome.Failure(AppError.InvalidData)
