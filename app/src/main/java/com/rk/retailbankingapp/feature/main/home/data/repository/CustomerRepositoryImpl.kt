@@ -5,6 +5,8 @@ import com.rk.retailbankingapp.core.common.Outcome
 import com.rk.retailbankingapp.feature.main.home.data.datasource.RemoteDatasource
 import com.rk.retailbankingapp.feature.main.home.data.mapper.toAppError
 import com.rk.retailbankingapp.feature.main.home.data.mapper.toDomain
+import com.rk.retailbankingapp.feature.main.home.domain.model.Account
+import com.rk.retailbankingapp.feature.main.home.domain.model.AccountType
 import com.rk.retailbankingapp.feature.main.home.domain.model.Customer
 import com.rk.retailbankingapp.feature.main.home.domain.repository.CustomerRepository
 import kotlinx.coroutines.CancellationException
@@ -27,4 +29,10 @@ class CustomerRepositoryImpl @Inject constructor(
         } catch (e: Exception) {
             Outcome.Failure(e.toAppError())
         }
+
+    override suspend fun getAccounts() = listOf(
+        Account("Current Account", "**** 1234", 525_000),
+        Account("Savings Account", "**** 5678", 1_275_000),
+        Account("Credit Card", "**** 9012", 120_000)
+    )
 }

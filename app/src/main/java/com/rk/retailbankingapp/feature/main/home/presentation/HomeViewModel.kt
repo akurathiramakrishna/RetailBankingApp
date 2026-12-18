@@ -3,8 +3,8 @@ package com.rk.retailbankingapp.feature.main.home.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rk.retailbankingapp.core.common.Outcome
-import com.rk.retailbankingapp.feature.main.home.domain.repository.AccountRepository
 import com.rk.retailbankingapp.feature.main.home.domain.usecase.CustomerUseCase
+import com.rk.retailbankingapp.feature.main.home.domain.usecase.GetAccountsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,7 +15,7 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val customerUseCase: CustomerUseCase,
-    private val accountRepository: AccountRepository
+    private val accountsUseCase: GetAccountsUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
@@ -31,7 +31,7 @@ class HomeViewModel @Inject constructor(
             _state.value = when (val result = customerUseCase()) {
                 is Outcome.Failure -> HomeUiState.Error(result.error.toUserMessage())
                 is Outcome.Success -> HomeUiState.Content(
-                    result.data, accountRepository.getAccounts()
+                    result.data, accountsUseCase()
                 )
             }
         }

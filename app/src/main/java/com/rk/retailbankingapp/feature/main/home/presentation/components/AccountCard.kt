@@ -33,13 +33,8 @@ fun AccountCard(account: Account) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            val title = when (account.type) {
-                AccountType.CURRENT -> "Current Account"
-                AccountType.SAVINGS -> "Savings Account"
-                AccountType.CREDIT_CARD -> "Credit Card"
-            }
             Text(
-                text = title,
+                text = account.accountType,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.inverseOnSurface,
                 fontWeight = FontWeight.SemiBold
@@ -75,7 +70,7 @@ fun AccountCard(account: Account) {
 fun AccountCardPreview() {
     RetailBankingAppTheme {
         val account = Account(
-            AccountType.SAVINGS,
+            "Savings",
             "**** 1234", 527_000
         )
         AccountCard(account)

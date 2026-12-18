@@ -47,7 +47,7 @@ fun HomeContent(state: HomeUiState.Content) {
             )
         }
 
-        items(state.accounts, key = { it.type }) {
+        items(state.accounts, key = { it.accountType }) {
             AccountCard(it)
         }
     }
@@ -64,9 +64,9 @@ private val previewCustomer = Customer(
 )
 
 private val previewAccounts = listOf(
-    Account(AccountType.CURRENT, "**** 1234", 525_000),
-    Account(AccountType.SAVINGS, "**** 5678", 1_275_000),
-    Account(AccountType.CREDIT_CARD, "**** 9012", 120_000)
+    Account("Current Account", "**** 1234", 525_000),
+    Account("Savings Account", "**** 5678", 1_275_000),
+    Account("Credit Card", "**** 9012", 120_000)
 )
 
 private val previewState = HomeUiState.Content(previewCustomer, previewAccounts)
